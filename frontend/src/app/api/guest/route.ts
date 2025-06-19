@@ -11,19 +11,21 @@ function generateId(length = 5) {
   return result;
 }
 
-export async function GET(request: NextRequest) {
+export async function GET() {
   const client = await clientPromise;
-  const db = client.db(); // defaults to DB in your URI
+  const db = client.db();
   const guests = await db.collection("guests").find({}).toArray();
   // Remove _id from each guest
-  const guestsWithoutId = guests.map(({ _id, ...rest }) => rest);
+  const guestsWithoutId = guests.map(guest => {
+    const { _id, ...rest } = guest;
+    return rest;
+  });
   return NextResponse.json({ guests: guestsWithoutId });
 }
 
 export async function POST(request: NextRequest) {
   try {
-    const body = await request.json();
-    let { name, mobile_no, address } = body;
+    let { name, mobile_no, address } = await request.json();
 
     if (!name || !mobile_no || !address) {
       return NextResponse.json({ error: 'Missing required fields' }, { status: 400 });
@@ -57,7 +59,7 @@ export async function POST(request: NextRequest) {
 
     // Do not return _id in the response
     return NextResponse.json({ guest: newGuest }, { status: 201 });
-  } catch (err) {
+  } catch {
     return NextResponse.json({ error: 'Invalid request' }, { status: 400 });
   }
 }

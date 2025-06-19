@@ -20,6 +20,7 @@ const HomePage = () => {
       const res = await api.get('/api/guest')
       setApiMessage(res.data.message)
     } catch (err) {
+      console.error('Error fetching message:', err)
       setApiMessage('Error fetching message')
     } finally {
       setLoading(false)
