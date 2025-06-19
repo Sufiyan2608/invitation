@@ -34,6 +34,7 @@ export default function GuestInvitationPage({ params }: Props) {
           setNotFound(true)
         }
       } catch (err) {
+        console.error('Error fetching guest:', err)
         setNotFound(true)
       } finally {
         setLoading(false)
