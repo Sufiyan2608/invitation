@@ -1,7 +1,7 @@
 'use client'
 import { useEffect, useState } from 'react'
 import axios from 'axios'
-import { useRouter } from 'next/navigation'
+import { useParams, useRouter } from 'next/navigation'
 
 interface Guest {
   id: string
@@ -10,22 +10,21 @@ interface Guest {
   address: string
 }
 
-interface Props {
-  params: { id: string }
-}
-
-export default function GuestInvitationPage({ params }: Props) {
+export default function GuestInvitationPage() {
   const [guest, setGuest] = useState<Guest | null>(null)
   const [loading, setLoading] = useState(true)
   const [notFound, setNotFound] = useState(false)
   const router = useRouter()
+  const params = useParams()
+  const id = typeof params.id === 'string' ? params.id : Array.isArray(params.id) ? params.id[0] : ''
+
 
   useEffect(() => {
     const fetchGuest = async () => {
       try {
         const res = await axios.get('/api/guest')
         const guests: Guest[] = res.data.guests
-        const found = guests.find(g => g.id === params.id)
+        const found = guests.find(g => g.id === id)
         if (found) {
           setGuest(found)
         } else {
@@ -39,7 +38,7 @@ export default function GuestInvitationPage({ params }: Props) {
       }
     }
     fetchGuest()
-  }, [params.id])
+  }, [id])
 
   useEffect(() => {
     if (notFound) {
