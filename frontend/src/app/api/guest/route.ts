@@ -25,22 +25,23 @@ export async function GET() {
 
 export async function POST(request: NextRequest) {
   try {
-    let { name, mobile_no, address } = await request.json();
+    const { name, mobile_no, address } = await request.json();
 
     if (!name || !mobile_no || !address) {
       return NextResponse.json({ error: 'Missing required fields' }, { status: 400 });
     }
 
     // Ensure mobile_no starts with +91
-    if (!mobile_no.startsWith('+91')) {
-      mobile_no = '+91' + mobile_no.replace(/^\+91/, '');
+    let formattedMobileNo = mobile_no;
+    if (!formattedMobileNo.startsWith('+91')) {
+      formattedMobileNo = '+91' + formattedMobileNo.replace(/^\+91/, '');
     }
 
     const client = await clientPromise;
     const db = client.db();
 
     // Check for duplicate mobile_no
-    const existingMobile = await db.collection("guests").findOne({ mobile_no });
+    const existingMobile = await db.collection("guests").findOne({ mobile_no: formattedMobileNo });
     if (existingMobile) {
       return NextResponse.json({ error: 'Guest with this mobile number already exists' }, { status: 409 });
     }
@@ -54,7 +55,7 @@ export async function POST(request: NextRequest) {
       exists = found !== null;
     }
 
-    const newGuest = { id, name, mobile_no, address };
+    const newGuest = { id, name, mobile_no: formattedMobileNo, address };
     await db.collection("guests").insertOne(newGuest);
 
     // Do not return _id in the response
