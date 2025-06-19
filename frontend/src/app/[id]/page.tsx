@@ -8,8 +8,6 @@ interface Guest {
   name: string
   mobile_no: string
   address: string
-  relation: string
-  invite_code: string
 }
 
 interface Props {
@@ -59,13 +57,12 @@ export default function GuestInvitationPage({ params }: Props) {
   return (
     <div className="min-h-screen flex flex-col justify-center items-center bg-gradient-to-br from-green-200 to-blue-200 text-gray-800 p-6">
       <h1 className="text-3xl font-bold mb-4">Bismillah-ir-Rahman-ir-Rahim</h1>
-      <p className="mb-2">Assalamu Alaikum {guest.relation} {guest.name},</p>
+      <p className="mb-2">Assalam Alaikum {guest.name},</p>
       <p className="mb-4">You are cordially invited to our Nikah ceremony. Your presence will make our special day even more blessed.</p>
       <div className="bg-white rounded-lg shadow p-4 mb-4">
         <p><strong>Guest Name:</strong> {guest.name}</p>
         <p><strong>Mobile No:</strong> {guest.mobile_no}</p>
         <p><strong>Address:</strong> {guest.address}</p>
-        <p><strong>Invite Code:</strong> {guest.invite_code}</p>
       </div>
       <p className="italic">May Allah bless this union and grant us happiness in this life and the hereafter. Ameen.</p>
     </div>
