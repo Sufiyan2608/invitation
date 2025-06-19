@@ -18,6 +18,7 @@ export async function GET() {
   // Remove _id from each guest
   const guestsWithoutId = guests.map(guest => {
     const { _id, ...rest } = guest;
+    console.log("id",_id);
     return rest;
   });
   return NextResponse.json({ guests: guestsWithoutId });
