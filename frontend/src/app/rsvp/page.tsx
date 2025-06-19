@@ -36,7 +36,7 @@ const RsvpPage = () => {
             onChange={() => setAttending(!attending)}
             className="mr-2"
           />
-          <span className="text-lg">Yes, I'll be there!</span>
+          <span className="text-lg">Yes, I will be there!</span>
         </div>
         <button type="submit" className="mt-4 w-full px-6 py-3 bg-pink-500 text-white rounded-full hover:bg-pink-400">Submit</button>
       </form>
