@@ -1,5 +1,6 @@
 'use client'
 import { useEffect, useState } from 'react'
+import { translations } from '@/lib/translations'
 
 interface Verse {
   text: string
@@ -8,7 +9,11 @@ interface Verse {
   type: 'quran' | 'hadith'
 }
 
-export default function QuranHadithSection() {
+interface QuranHadithSectionProps {
+  language: 'EN' | 'UR'
+}
+
+export default function QuranHadithSection({ language }: QuranHadithSectionProps) {
   const [currentIndex, setCurrentIndex] = useState(0)
   const [isVisible, setIsVisible] = useState(true)
 
@@ -68,9 +73,9 @@ export default function QuranHadithSection() {
   return (
     <div className="container mx-auto px-6 py-16">
       <div className="text-center mb-12">
-        <h2 className="text-4xl font-bold mb-4 text-white">Divine Wisdom</h2>
+        <h2 className="text-4xl font-bold mb-4 text-white">{translations[language].divineWisdom}</h2>
         <div className="w-24 h-1 bg-gradient-to-r from-teal-400 to-pink-400 mx-auto rounded-full mb-4"></div>
-        <p className="text-lg text-white/80">Blessed verses about marriage and love</p>
+        <p className="text-lg text-white/80">{translations[language].blessedVerses}</p>
       </div>
 
       <div className="max-w-4xl mx-auto">

@@ -10,6 +10,7 @@ import EventDetails from '@/components/EventDetails'
 import QuranHadithSection from '@/components/QuranHadithSection'
 import LocationMap from '@/components/LocationMap'
 import InviteeSection from '@/components/InviteeSection'
+import { translations } from '@/lib/translations'
 
 interface Guest {
   id: string
@@ -70,12 +71,12 @@ export default function GuestInvitationPage() {
     <div className="min-h-screen bg-gradient-to-br from-teal-500 to-pink-500">
       <Navbar language={language} onLanguageToggle={toggleLanguage} />
       <SplashCursor/>
-      <InvitationLayout guest={guest} />
+      <InvitationLayout guest={guest} language={language} />
       {/* <EventCountdown/> */}
-      <EventDetails />
-      <QuranHadithSection />
-      <LocationMap />
-      <InviteeSection />
+      <EventDetails language={language} />
+      <QuranHadithSection language={language} />
+      <LocationMap language={language} />
+      <InviteeSection language={language} />
     </div>
   )
 } 

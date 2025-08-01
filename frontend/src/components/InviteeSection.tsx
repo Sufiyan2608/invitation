@@ -1,5 +1,6 @@
 'use client'
 import { useState } from 'react'
+import { translations } from '@/lib/translations'
 
 interface Invitee {
   name: string
@@ -10,13 +11,17 @@ interface Invitee {
   color: string
 }
 
-export default function InviteeSection() {
+interface InviteeSectionProps {
+  language: 'EN' | 'UR'
+}
+
+export default function InviteeSection({ language }: InviteeSectionProps) {
   const [activeInvitee, setActiveInvitee] = useState(0)
 
   const invitees: Invitee[] = [
     {
       name: "Aaira Ghaziya",
-      age: 6,
+      age: 7,
       photo: "/aaira.jpeg", // You'll need to add these photos to public folder
       message: "I'm so excited for the wedding! I can't wait to see the beautiful bride and groom. I promise to be the best flower girl ever! 🌸",
       emoji: "👸",
@@ -24,7 +29,7 @@ export default function InviteeSection() {
     },
     {
       name: "Mohammad Ehan",
-      age: 5,
+      age: 6,
       photo: "/ehan.jpeg",
       message: "I'm going to wear my best clothes and dance at the wedding! I love my uncle and aunt so much! 💃",
       emoji: "🕺",
@@ -40,7 +45,7 @@ export default function InviteeSection() {
     },
     {
       name: "Hamdan",
-      age: 3,
+      age: 2,
       photo: "/hamdan.jpeg",
       message: "I'm going to play with all the other kids and have so much fun! I can't wait for the party! 🎈",
       emoji: "🎈",
@@ -48,7 +53,7 @@ export default function InviteeSection() {
     },
     {
       name: "Daniyal",
-      age: 2,
+      age: 0.2,
       photo: "/daniyal.jpeg",
       message: "I'm the youngest but I'm going to be the cutest guest! I love everyone and I'm so excited! 🥰",
       emoji: "🥰",
@@ -59,9 +64,9 @@ export default function InviteeSection() {
   return (
     <div className="container mx-auto px-6 py-16">
       <div className="text-center mb-12">
-        <h2 className="text-4xl font-bold mb-4 text-white">Our Little Blessings</h2>
+        <h2 className="text-4xl font-bold mb-4 text-white">{translations[language].ourLittleBlessings}</h2>
         <div className="w-24 h-1 bg-gradient-to-r from-teal-400 to-pink-400 mx-auto rounded-full mb-4"></div>
-        <p className="text-lg text-white/80">Meet our adorable nieces and nephews who can't wait to celebrate with us</p>
+        <p className="text-lg text-white/80">{translations[language].meetAdorable}</p>
       </div>
 
       <div className="max-w-6xl mx-auto">

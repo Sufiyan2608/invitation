@@ -1,11 +1,13 @@
 'use client'
 import { useState } from 'react'
+import { translations } from '@/lib/translations'
 
 interface LocationMapProps {
   className?: string
+  language: 'EN' | 'UR'
 }
 
-export default function LocationMap({ className = '' }: LocationMapProps) {
+export default function LocationMap({ className = '', language }: LocationMapProps) {
   const [showMap, setShowMap] = useState(true)
   
   const venueDetails = {
@@ -26,9 +28,9 @@ export default function LocationMap({ className = '' }: LocationMapProps) {
   return (
     <div className={`container mx-auto px-6 py-16 ${className}`}>
       <div className="text-center mb-12">
-        <h2 className="text-4xl font-bold mb-4 text-white">Venue Location</h2>
+        <h2 className="text-4xl font-bold mb-4 text-white">{translations[language].venueLocation}</h2>
         <div className="w-24 h-1 bg-gradient-to-r from-teal-400 to-pink-400 mx-auto rounded-full mb-4"></div>
-        <p className="text-lg text-white/80">Find your way to our blessed celebration</p>
+        <p className="text-lg text-white/80">{translations[language].findYourWay}</p>
       </div>
 
       <div className="max-w-6xl mx-auto">

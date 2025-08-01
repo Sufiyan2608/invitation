@@ -1,6 +1,7 @@
 'use client'
 import { useState } from 'react'
 import EventCountdown from './EventCountdown'
+import { translations } from '@/lib/translations'
 
 interface PrayerTime {
   name: string
@@ -10,9 +11,10 @@ interface PrayerTime {
 
 interface EventDetailsProps {
   className?: string
+  language: 'EN' | 'UR'
 }
 
-export default function EventDetails({ className = '' }: EventDetailsProps) {
+export default function EventDetails({ className = '', language }: EventDetailsProps) {
   const [activeTab, setActiveTab] = useState<'walima' | 'venue' | 'prayers'>('walima')
 
   const prayerTimes: PrayerTime[] = [
@@ -26,7 +28,7 @@ export default function EventDetails({ className = '' }: EventDetailsProps) {
   return (
     <div className={`container mx-auto px-6 py-16 ${className}`}>
       <div className="text-center mb-12">
-        <h2 className="text-4xl font-bold mb-4 text-white">Event Details</h2>
+        <h2 className="text-4xl font-bold mb-4 text-white">{translations[language].eventDetails}</h2>
         <div className="w-24 h-1 bg-gradient-to-r from-teal-400 to-pink-400 mx-auto rounded-full"></div>
       </div>
 
