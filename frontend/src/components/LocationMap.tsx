@@ -70,7 +70,7 @@ export default function LocationMap({ className = '', language }: LocationMapPro
                   <div className="absolute top-4 right-4">
                     <button
                       onClick={handleNavigate}
-                      className="bg-white/20 backdrop-blur-sm px-4 py-2 rounded-lg text-white text-sm font-semibold hover:bg-white/30 transition-all duration-300 border border-white/30"
+                      className="bg-white/20 backdrop-blur-sm px-4 py-2 rounded-lg text-white text-sm font-semibold hover:bg-white/30 transition-all duration-500 ease-in-out border border-white/30"
                     >
                       Navigate
                     </button>
@@ -137,7 +137,7 @@ export default function LocationMap({ className = '', language }: LocationMapPro
         <div className="text-center mt-8">
           <button
             onClick={handleNavigate}
-            className="bg-gradient-to-r from-teal-500 to-pink-500 hover:from-teal-600 hover:to-pink-600 text-white px-8 py-4 rounded-full font-semibold text-lg shadow-lg hover:shadow-xl transition-all duration-300 transform hover:scale-105"
+            className="bg-gradient-to-r from-teal-500 to-pink-500 hover:from-teal-600 hover:to-pink-600 text-white px-8 py-4 rounded-full font-semibold text-lg shadow-lg hover:shadow-xl transition-all duration-500 ease-in-out transform hover:scale-105"
           >
             Get Directions
           </button>

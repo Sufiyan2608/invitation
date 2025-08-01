@@ -37,9 +37,9 @@ export default function EventDetails({ className = '', language }: EventDetailsP
         <div className="bg-white/10 backdrop-blur-sm rounded-full p-1 border border-white/20">
           <button
             onClick={() => setActiveTab('walima')}
-            className={`px-6 py-3 rounded-full transition-all duration-300 ${
+            className={`px-6 py-3 rounded-full transition-all duration-500 ease-in-out ${
               activeTab === 'walima'
-                ? 'bg-white/20 text-white shadow-lg'
+                ? 'bg-white/20 text-white shadow-lg scale-105'
                 : 'text-white/80 hover:text-white'
             }`}
           >
@@ -47,9 +47,9 @@ export default function EventDetails({ className = '', language }: EventDetailsP
           </button>
           <button
             onClick={() => setActiveTab('venue')}
-            className={`px-6 py-3 rounded-full transition-all duration-300 ${
+            className={`px-6 py-3 rounded-full transition-all duration-500 ease-in-out ${
               activeTab === 'venue'
-                ? 'bg-white/20 text-white shadow-lg'
+                ? 'bg-white/20 text-white shadow-lg scale-105'
                 : 'text-white/80 hover:text-white'
             }`}
           >
@@ -57,9 +57,9 @@ export default function EventDetails({ className = '', language }: EventDetailsP
           </button>
           <button
             onClick={() => setActiveTab('prayers')}
-            className={`px-6 py-3 rounded-full transition-all duration-300 ${
+            className={`px-6 py-3 rounded-full transition-all duration-500 ease-in-out ${
               activeTab === 'prayers'
-                ? 'bg-white/20 text-white shadow-lg'
+                ? 'bg-white/20 text-white shadow-lg scale-105'
                 : 'text-white/80 hover:text-white'
             }`}
           >

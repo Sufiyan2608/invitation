@@ -98,7 +98,7 @@ export default function InviteeSection({ language }: InviteeSectionProps) {
               <div className="bg-white/10 backdrop-blur-sm rounded-xl p-6 border border-white/20">
                 <div className="text-4xl mb-4">{invitees[activeInvitee].emoji}</div>
                 <p className="text-lg text-white/90 leading-relaxed italic">
-                  "{invitees[activeInvitee].message}"
+                  &ldquo;{invitees[activeInvitee].message}&rdquo;
                 </p>
                 <div className="mt-4 text-sm text-white/60">
                   — {invitees[activeInvitee].name}
@@ -114,9 +114,9 @@ export default function InviteeSection({ language }: InviteeSectionProps) {
             <button
               key={index}
               onClick={() => setActiveInvitee(index)}
-              className={`bg-white/10 backdrop-blur-sm rounded-xl p-4 border transition-all duration-300 hover:scale-105 ${
+              className={`bg-white/10 backdrop-blur-sm rounded-xl p-4 border transition-all duration-500 ease-in-out hover:scale-105 ${
                 activeInvitee === index
-                  ? 'border-white/50 bg-white/20 shadow-lg'
+                  ? 'border-white/50 bg-white/20 shadow-lg scale-105'
                   : 'border-white/20 hover:border-white/40'
               }`}
             >
@@ -141,10 +141,10 @@ export default function InviteeSection({ language }: InviteeSectionProps) {
             <div className="text-4xl mb-4">💝</div>
             <h3 className="text-2xl font-bold text-white mb-4">A Message from Our Little Ones</h3>
             <p className="text-lg text-white/90 leading-relaxed">
-              "We are so excited to be part of this beautiful celebration! 
+              &ldquo;We are so excited to be part of this beautiful celebration! 
               We promise to be the most adorable and well-behaved guests. 
-              We can't wait to see our uncle and aunt start their beautiful journey together! 
-              May Allah bless them with happiness and love forever! 💕"
+              We can&apos;t wait to see our uncle and aunt start their beautiful journey together! 
+              May Allah bless them with happiness and love forever! 💕&rdquo;
             </p>
             <div className="flex justify-center space-x-2 mt-6">
               <span className="text-2xl">👧</span>

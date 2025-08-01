@@ -16,7 +16,8 @@ export default function InvitationContent({ guest, language }: InvitationContent
   return (
     <div className="text-center lg:text-left">
       <div className="text-4xl lg:text-5xl font-cursive my-8" style={{ fontFamily: 'cursive' }}>
-        {translations[language].dear} <br /> {guest.name}
+        {/* {translations[language].dear} */}
+         <br /> {guest.name}
       </div>
       <h1 className="text-5xl lg:text-6xl font-bold mb-6 leading-tight">
         {translations[language].title}

@@ -63,7 +63,7 @@ export default function QuranHadithSection({ language }: QuranHadithSectionProps
         setCurrentIndex((prev) => (prev + 1) % verses.length)
         setIsVisible(true)
       }, 500)
-    }, 5000) // Change every 5 seconds
+    }, 8000) // Change every 8 seconds
 
     return () => clearInterval(interval)
   }, [verses.length])
@@ -82,7 +82,7 @@ export default function QuranHadithSection({ language }: QuranHadithSectionProps
         <div className="bg-white/10 backdrop-blur-sm rounded-2xl p-8 border border-white/20 shadow-xl">
           {/* Arabic Text */}
           <div className="text-center mb-8">
-            <div className={`transition-all duration-500 ${isVisible ? 'opacity-100 transform translate-y-0' : 'opacity-0 transform -translate-y-4'}`}>
+            <div className={`transition-all duration-700 ease-in-out ${isVisible ? 'opacity-100 transform translate-y-0' : 'opacity-0 transform -translate-y-4'}`}>
               <div className="text-3xl md:text-4xl font-arabic mb-6 leading-relaxed text-white">
                 {currentVerse.text}
               </div>
@@ -91,7 +91,7 @@ export default function QuranHadithSection({ language }: QuranHadithSectionProps
 
           {/* Reference Badge */}
           <div className="text-center mb-6">
-            <span className={`inline-block px-4 py-2 rounded-full text-sm font-semibold transition-all duration-500 ${
+            <span className={`inline-block px-4 py-2 rounded-full text-sm font-semibold transition-all duration-700 ease-in-out ${
               isVisible ? 'opacity-100 scale-100' : 'opacity-0 scale-95'
             } ${
               currentVerse.type === 'quran' 
@@ -104,9 +104,9 @@ export default function QuranHadithSection({ language }: QuranHadithSectionProps
 
           {/* English Translation */}
           <div className="text-center mb-8">
-            <div className={`transition-all duration-500 delay-200 ${isVisible ? 'opacity-100 transform translate-y-0' : 'opacity-0 transform translate-y-4'}`}>
+            <div className={`transition-all duration-700 ease-in-out delay-300 ${isVisible ? 'opacity-100 transform translate-y-0' : 'opacity-0 transform translate-y-4'}`}>
               <p className="text-lg md:text-xl text-white/90 leading-relaxed italic">
-                "{currentVerse.translation}"
+                &ldquo;{currentVerse.translation}&rdquo;
               </p>
             </div>
           </div>
@@ -123,7 +123,7 @@ export default function QuranHadithSection({ language }: QuranHadithSectionProps
                     setIsVisible(true)
                   }, 500)
                 }}
-                className={`w-3 h-3 rounded-full transition-all duration-300 ${
+                className={`w-3 h-3 rounded-full transition-all duration-500 ease-in-out ${
                   index === currentIndex 
                     ? 'bg-white scale-125' 
                     : 'bg-white/30 hover:bg-white/50'
