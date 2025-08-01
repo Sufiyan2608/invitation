@@ -2,6 +2,15 @@
 import { useEffect, useState } from 'react'
 import axios from 'axios'
 import { useParams, useRouter } from 'next/navigation'
+import SplashCursor from '@/components/reactbits/splashcursor'
+import Navbar from '@/components/Navbar'
+import InvitationLayout from '@/components/InvitationLayout'
+import EventCountdown from '@/components/EventCountdown'
+import EventDetails from '@/components/EventDetails'
+import QuranHadithSection from '@/components/QuranHadithSection'
+import LocationMap from '@/components/LocationMap'
+import InviteeSection from '@/components/InviteeSection'
+import { translations } from '@/lib/translations'
 
 interface Guest {
   id: string
@@ -14,6 +23,7 @@ export default function GuestInvitationPage() {
   const [guest, setGuest] = useState<Guest | null>(null)
   const [loading, setLoading] = useState(true)
   const [notFound, setNotFound] = useState(false)
+  const [language, setLanguage] = useState<'EN' | 'UR'>('EN')
   const router = useRouter()
   const params = useParams()
   const id = typeof params.id === 'string' ? params.id : Array.isArray(params.id) ? params.id[0] : ''
@@ -53,17 +63,20 @@ export default function GuestInvitationPage() {
     return null
   }
 
+  const toggleLanguage = () => {
+    setLanguage(language === 'EN' ? 'UR' : 'EN')
+  }
+
   return (
-    <div className="min-h-screen flex flex-col justify-center items-center bg-gradient-to-br from-green-200 to-blue-200 text-gray-800 p-6">
-      <h1 className="text-3xl font-bold mb-4">Bismillah-ir-Rahman-ir-Rahim</h1>
-      <p className="mb-2">Assalam Alaikum {guest.name},</p>
-      <p className="mb-4">You are cordially invited to our Nikah ceremony. Your presence will make our special day even more blessed.</p>
-      <div className="bg-white rounded-lg shadow p-4 mb-4">
-        <p><strong>Guest Name:</strong> {guest.name}</p>
-        <p><strong>Mobile No:</strong> {guest.mobile_no}</p>
-        <p><strong>Address:</strong> {guest.address}</p>
-      </div>
-      <p className="italic">May Allah bless this union and grant us happiness in this life and the hereafter. Ameen.</p>
+    <div className="min-h-screen bg-gradient-to-br from-teal-500 to-pink-500">
+      <Navbar language={language} onLanguageToggle={toggleLanguage} />
+      <SplashCursor/>
+      <InvitationLayout guest={guest} language={language} />
+      {/* <EventCountdown/> */}
+      <EventDetails language={language} />
+      <QuranHadithSection language={language} />
+      <LocationMap language={language} />
+      <InviteeSection language={language} />
     </div>
   )
 } 
