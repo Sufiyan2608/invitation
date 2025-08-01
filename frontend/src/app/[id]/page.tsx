@@ -5,12 +5,10 @@ import { useParams, useRouter } from 'next/navigation'
 import SplashCursor from '@/components/reactbits/splashcursor'
 import Navbar from '@/components/Navbar'
 import InvitationLayout from '@/components/InvitationLayout'
-import EventCountdown from '@/components/EventCountdown'
 import EventDetails from '@/components/EventDetails'
 import QuranHadithSection from '@/components/QuranHadithSection'
 import LocationMap from '@/components/LocationMap'
 import InviteeSection from '@/components/InviteeSection'
-import { translations } from '@/lib/translations'
 
 interface Guest {
   id: string

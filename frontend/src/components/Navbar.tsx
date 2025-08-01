@@ -1,5 +1,3 @@
-'use client'
-import { useState } from 'react'
 
 interface NavbarProps {
   language: 'EN' | 'UR'
@@ -23,7 +21,7 @@ const Navbar = ({ language, onLanguageToggle }: NavbarProps) => {
           {/* Language Toggle Button */}
           <button
             onClick={onLanguageToggle}
-            className="px-4 py-2 bg-white/20 backdrop-blur-sm border border-white/30 rounded-lg text-gray-800 font-medium hover:bg-white/30 transition-all duration-300 shadow-lg hover:shadow-xl"
+            className="px-4 py-2 bg-white/20 backdrop-blur-sm border border-white/30 rounded-lg text-gray-800 font-medium hover:bg-white/30 transition-all duration-500 ease-in-out shadow-lg hover:shadow-xl transform hover:scale-105"
           >
             {language === 'EN' ? 'اردو' : 'EN'}
           </button>
