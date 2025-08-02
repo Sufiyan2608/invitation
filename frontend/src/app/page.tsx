@@ -1,54 +1,46 @@
-// src/app/page.tsx
 'use client'
-import axios from 'axios'
-import SplashCursor from '@/components/reactbits/splashcursor'
-import Link from 'next/link'
 import { useState } from 'react'
+import SplashCursor from '@/components/reactbits/splashcursor'
+import Navbar from '@/components/Navbar'
+import InvitationLayout from '@/components/InvitationLayout'
+import EventDetails from '@/components/EventDetails'
+import QuranHadithSection from '@/components/QuranHadithSection'
+import LocationMap from '@/components/LocationMap'
+import InviteeSection from '@/components/InviteeSection'
+import ThankYouSection from '@/components/ThankYouSection'
 
-const api = axios.create({
-  baseURL: '', // relative to the current domain
-})
+interface Guest {
+  id: string
+  name: string
+  mobile_no: string
+  address: string
+}
 
-const HomePage = () => {
-  const [apiMessage, setApiMessage] = useState<string | null>(null)
-  const [loading, setLoading] = useState(false)
+export default function HomePage() {
+  const [language, setLanguage] = useState<'EN' | 'UR'>('EN')
 
-  const fetchApiMessage = async () => {
-    setLoading(true)
-    setApiMessage(null)
-    try {
-      const res = await api.get('/api/guest')
-      setApiMessage(res.data.message)
-    } catch (err) {
-      console.error('Error fetching message:', err)
-      setApiMessage('Error fetching message')
-    } finally {
-      setLoading(false)
-    }
+  // Create an empty guest object for the home page
+  const guest: Guest = {
+    id: '',
+    name: '',
+    mobile_no: '',
+    address: ''
+  }
+
+  const toggleLanguage = () => {
+    setLanguage(language === 'EN' ? 'UR' : 'EN')
   }
 
   return (
-    <div className="min-h-screen flex flex-col justify-center items-center bg-gradient-to-br from-teal-500 to-pink-500 text-white">
+    <div className="min-h-screen bg-gradient-to-br from-teal-500 to-pink-500">
+      <Navbar language={language} onLanguageToggle={toggleLanguage} />
       <SplashCursor/>
-      <h1 className="text-4xl font-bold">We are Getting Married!</h1>
-      <p className="text-xl mt-4">Join us in celebrating our love on [Wedding Date]</p>
-      <Link className="mt-6 px-6 py-3 bg-pink-700 rounded-full hover:bg-pink-600" href="/details">
-        View Wedding Details
-      </Link>
-      <button
-        onClick={fetchApiMessage}
-        className="mt-8 px-6 py-3 bg-white text-pink-700 rounded-full hover:bg-pink-100 font-semibold"
-        disabled={loading}
-      >
-        {loading ? 'Loading...' : 'Fetch Guest Message'}
-      </button>
-      {apiMessage && (
-        <div className="mt-4 px-4 py-2 bg-pink-800 rounded text-white">
-          {apiMessage}
-        </div>
-      )}
+      <InvitationLayout guest={guest} language={language} />
+      <EventDetails language={language} />
+      <QuranHadithSection language={language} />
+      <InviteeSection language={language} />
+      <LocationMap language={language} />
+      <ThankYouSection language={language} />
     </div>
   )
 }
-
-export default HomePage
