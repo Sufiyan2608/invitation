@@ -32,7 +32,8 @@ export default function InviteeSection({ language }: InviteeSectionProps) {
       name: "Mohammad Ehan",
       age: 6,
       photo: "/ehan_new.jpeg",
-      message: "I'm going to wear my best clothes and dance at the wedding! I love my uncle and aunt so much! 💃",
+      // message: "I'm going to wear my best clothes and dance at the wedding! I love my uncle and aunt so much! 💃",
+      message: "My mom says I look like a prince. I say it’s because it’s a royal wedding! 👑✨",
       emoji: "🕺",
       color: "from-blue-400 to-teal-400"
     },
@@ -98,7 +99,7 @@ export default function InviteeSection({ language }: InviteeSectionProps) {
                   </div>
                 </div>
               </div>
-              <h3 className="text-2xl font-bold text-white mb-2">{invitees[activeInvitee].name}</h3>
+              <h3 className="text-2xl font-bold text-white my-2">{invitees[activeInvitee].name}</h3>
               <p className="text-white/80">Our precious {invitees[activeInvitee].age}-year-old blessing</p>
             </div>
 

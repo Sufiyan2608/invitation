@@ -13,7 +13,8 @@ import {
   Heart,
   Utensils,
   Gift,
-  Sparkles
+  Sparkles,
+  ExternalLink
 } from 'lucide-react'
 import EventCountdown from './EventCountdown'
 import { translations } from '@/lib/translations'
@@ -123,24 +124,34 @@ export default function EventDetails({ className = '', language }: EventDetailsP
           <div className="bg-white/10 backdrop-blur-sm rounded-2xl p-8 border border-white/20 shadow-xl">
             <div className="text-center mb-6">
               <div className="flex justify-center mb-4">
-                <MapPin className="w-16 h-16 text-teal-300" />
+                {/* <MapPin className="w-16 h-16 text-teal-300" /> */}
+                <Utensils className="w-16 h-16 text-pink-300" />
               </div>
               <h3 className="text-3xl font-bold mb-2">Venue Details</h3>
               <p className="text-lg text-white/80">A beautiful space for our celebration</p>
             </div>
             
-            {/* <div className="grid md:grid-cols-2 gap-8"> */}
-              <div className="text-center">
-                <div className="bg-white/20 rounded-xl p-6 border border-white/30">
+            <a 
+              href="https://maps.google.com/?q=Prince+Lawns+Nanded+Maharashtra+India" 
+              target="_blank" 
+              rel="noopener noreferrer"
+              className="block cursor-pointer"
+            >
+              <div className="text-center group">
+                <div className="bg-white/20 rounded-xl p-6 border border-white/30 hover:bg-white/30 hover:scale-105 transition-all duration-300 cursor-pointer">
                   <div className="flex justify-center mb-3">
                     <MapPin className="w-10 h-10 text-pink-300" />
                   </div>
                   <h4 className="text-xl font-semibold mb-2">Location</h4>
                   <p className="text-lg font-semibold">Prince Lawns</p>
-                  <p className="text-sm text-white/80">Nanded, Maharashtra, India</p>
+                  <p className="text-sm text-white/80 mb-3">Nanded, Maharashtra, India</p>
+                  <div className="flex items-center justify-center text-pink-300 text-sm">
+                    <span className="mr-2">View on Map</span>
+                    <ExternalLink className="w-4 h-4" />
+                  </div>
                 </div>
               </div>
-            {/* </div> */}
+            </a>
           </div>
         )}
 
