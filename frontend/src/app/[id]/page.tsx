@@ -9,6 +9,7 @@ import EventDetails from '@/components/EventDetails'
 import QuranHadithSection from '@/components/QuranHadithSection'
 import LocationMap from '@/components/LocationMap'
 import InviteeSection from '@/components/InviteeSection'
+import ThankYouSection from '@/components/ThankYouSection'
 
 interface Guest {
   id: string
@@ -73,8 +74,10 @@ export default function GuestInvitationPage() {
       {/* <EventCountdown/> */}
       <EventDetails language={language} />
       <QuranHadithSection language={language} />
-      <LocationMap language={language} />
       <InviteeSection language={language} />
+      <LocationMap language={language} />
+      <ThankYouSection language={language} />
+      
     </div>
   )
 } 

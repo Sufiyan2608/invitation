@@ -1,5 +1,6 @@
 'use client'
 import { useState } from 'react'
+import Image from 'next/image'
 import { translations } from '@/lib/translations'
 
 interface Invitee {
@@ -22,7 +23,7 @@ export default function InviteeSection({ language }: InviteeSectionProps) {
     {
       name: "Aaira Ghaziya",
       age: 7,
-      photo: "/aaira.jpeg", // You'll need to add these photos to public folder
+      photo: "/aaira_new.jpeg", // You'll need to add these photos to public folder
       message: "I'm so excited for the wedding! I can't wait to see the beautiful bride and groom. I promise to be the best flower girl ever! 🌸",
       emoji: "👸",
       color: "from-pink-400 to-purple-400"
@@ -30,15 +31,16 @@ export default function InviteeSection({ language }: InviteeSectionProps) {
     {
       name: "Mohammad Ehan",
       age: 6,
-      photo: "/ehan.jpeg",
-      message: "I'm going to wear my best clothes and dance at the wedding! I love my uncle and aunt so much! 💃",
+      photo: "/ehan_new.jpeg",
+      // message: "I'm going to wear my best clothes and dance at the wedding! I love my uncle and aunt so much! 💃",
+      message: "My mom says I look like a prince. I say it’s because it’s a royal wedding! 👑✨",
       emoji: "🕺",
       color: "from-blue-400 to-teal-400"
     },
     {
       name: "Manha Fatima",
       age: 4,
-      photo: "/manha.jpeg",
+      photo: "/manha_new.jpeg",
       message: "I want to help decorate and make everything beautiful! I'm going to be so happy at the wedding! ✨",
       emoji: "🎀",
       color: "from-purple-400 to-pink-400"
@@ -46,16 +48,18 @@ export default function InviteeSection({ language }: InviteeSectionProps) {
     {
       name: "Hamdan",
       age: 2,
-      photo: "/hamdan.jpeg",
-      message: "I'm going to play with all the other kids and have so much fun! I can't wait for the party! 🎈",
+      photo: "/hamdan_new.jpeg",
+      // message: "I'm going to play with all the other kids and have so much fun! I can't wait for the party! 🎈",
+      message: "I talk little-little… but I shout big-big! Let’s go party! 🥳🗣️",
       emoji: "🎈",
       color: "from-green-400 to-blue-400"
     },
     {
       name: "Daniyal",
       age: 0.2,
-      photo: "/daniyal.jpeg",
-      message: "I'm the youngest but I'm going to be the cutest guest! I love everyone and I'm so excited! 🥰",
+      photo: "/daniyal_new.jpeg",
+      // message: "I'm the youngest but I'm going to be the cutest guest! I love everyone and I'm so excited! 🥰",
+      message: "Goo goo ga ga... Wait, I don’t talk yet! But I’ll be there stealing hearts with my tiny smile and chubby cheeks! 🍼💕",
       emoji: "🥰",
       color: "from-yellow-400 to-orange-400"
     }
@@ -79,7 +83,13 @@ export default function InviteeSection({ language }: InviteeSectionProps) {
                 <div className={`w-48 h-48 rounded-full bg-gradient-to-br ${invitees[activeInvitee].color} p-1 mx-auto mb-4`}>
                   <div className="w-full h-full rounded-full bg-white/20 backdrop-blur-sm flex items-center justify-center">
                     <div className="text-6xl">
-                      <img src={invitees[activeInvitee].photo} alt={invitees[activeInvitee].name} className="w-full h-1/2 object-cover rounded-full" />
+                      <Image 
+                        src={invitees[activeInvitee].photo} 
+                        alt={invitees[activeInvitee].name} 
+                        width={192}
+                        height={96}
+                        className="w-full h-1/2 object-cover rounded-full" 
+                      />
                     </div>
                   </div>
                 </div>
@@ -89,7 +99,7 @@ export default function InviteeSection({ language }: InviteeSectionProps) {
                   </div>
                 </div>
               </div>
-              <h3 className="text-2xl font-bold text-white mb-2">{invitees[activeInvitee].name}</h3>
+              <h3 className="text-2xl font-bold text-white my-2">{invitees[activeInvitee].name}</h3>
               <p className="text-white/80">Our precious {invitees[activeInvitee].age}-year-old blessing</p>
             </div>
 
@@ -124,7 +134,13 @@ export default function InviteeSection({ language }: InviteeSectionProps) {
                 <div className={`w-12 h-12 rounded-full bg-gradient-to-br ${invitee.color} p-0.5 mx-auto mb-2`}>
                   <div className="w-full h-full rounded-full bg-white/20 backdrop-blur-sm flex items-center justify-center">
                     <div className="text-xl">
-                      <img src={invitee.photo} alt={invitee.name} className="w-full h-12 object-cover rounded-full" />
+                      <Image 
+                        src={invitee.photo} 
+                        alt={invitee.name} 
+                        width={48}
+                        height={48}
+                        className="w-full h-12 object-cover rounded-full" 
+                      />
                     </div>
                   </div>
                 </div>

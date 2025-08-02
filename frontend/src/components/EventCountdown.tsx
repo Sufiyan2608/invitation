@@ -39,27 +39,27 @@ export default function EventCountdown() {
   }, [])
 
   return (
-    <div className="container mx-auto mt-16 text-center pb-16">
-      <h2 className="text-3xl font-bold mb-4">Countdown to Our Special Day</h2>
-      <div className="grid grid-cols-4 gap-4 max-w-md mx-auto">
-        <div className="bg-white/20 backdrop-blur-sm rounded-lg p-4 border border-white/30">
-          <div className="text-3xl font-bold">{timeLeft.days}</div>
-          <div className="text-sm">Days</div>
+    <div className="container mx-auto mt-16 text-center pb-16 px-4">
+      <h2 className="text-2xl md:text-3xl font-bold mb-4">Countdown to Our Special Day</h2>
+      <div className="grid grid-cols-4 gap-2 md:gap-4 max-w-4xl mx-auto">
+        <div className="bg-white/20 backdrop-blur-sm rounded-lg p-2 md:p-4 border border-white/30 min-w-0">
+          <div className="text-lg md:text-3xl font-bold truncate">{timeLeft.days}</div>
+          <div className="text-xs md:text-sm truncate">Days</div>
         </div>
-        <div className="bg-white/20 backdrop-blur-sm rounded-lg p-4 border border-white/30">
-          <div className="text-3xl font-bold">{timeLeft.hours}</div>
-          <div className="text-sm">Hours</div>
+        <div className="bg-white/20 backdrop-blur-sm rounded-lg p-2 md:p-4 border border-white/30 min-w-0">
+          <div className="text-lg md:text-3xl font-bold truncate">{timeLeft.hours}</div>
+          <div className="text-xs md:text-sm truncate">Hours</div>
         </div>
-        <div className="bg-white/20 backdrop-blur-sm rounded-lg p-4 border border-white/30">
-          <div className="text-3xl font-bold">{timeLeft.minutes}</div>
-          <div className="text-sm">Minutes</div>
+        <div className="bg-white/20 backdrop-blur-sm rounded-lg p-2 md:p-4 border border-white/30 min-w-0">
+          <div className="text-lg md:text-3xl font-bold truncate">{timeLeft.minutes}</div>
+          <div className="text-xs md:text-sm truncate">Minutes</div>
         </div>
-        <div className="bg-white/20 backdrop-blur-sm rounded-lg p-4 border border-white/30">
-          <div className="text-3xl font-bold">{timeLeft.seconds}</div>
-          <div className="text-sm">Seconds</div>
+        <div className="bg-white/20 backdrop-blur-sm rounded-lg p-2 md:p-4 border border-white/30 min-w-0">
+          <div className="text-lg md:text-3xl font-bold truncate">{timeLeft.seconds}</div>
+          <div className="text-xs md:text-sm truncate">Seconds</div>
         </div>
       </div>
-      <p className="text-lg mt-4">August 17th, 2025 at 7:30 PM</p>
+      <p className="text-base md:text-lg mt-4">August 17th, 2025 at 7:30 PM</p>
     </div>
   )
 } 

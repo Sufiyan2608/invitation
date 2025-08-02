@@ -15,7 +15,7 @@ interface InvitationContentProps {
 export default function InvitationContent({ guest, language }: InvitationContentProps) {
   return (
     <div className="text-center lg:text-left">
-      <div className="text-4xl lg:text-5xl font-cursive my-8" style={{ fontFamily: 'cursive' }}>
+      <div className="text-5xl lg:text-6xl font-cursive my-8" style={{ fontFamily: 'cursive' }}>
         {/* {translations[language].dear} */}
          <br /> {guest.name}
       </div>
