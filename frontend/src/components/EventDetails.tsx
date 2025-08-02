@@ -8,12 +8,8 @@ import {
   Moon,
   MapPin,
   Clock,
-  Calendar,
-  Users,
   Heart,
   Utensils,
-  Gift,
-  Sparkles,
   ExternalLink
 } from 'lucide-react'
 import EventCountdown from './EventCountdown'
