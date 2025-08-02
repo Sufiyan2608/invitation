@@ -107,6 +107,14 @@ export default function ThankYouSection({ language }: ThankYouSectionProps) {
           </div>
         </div>
 
+        <div className="text-center mt-8">
+          <div className="inline-flex items-center space-x-4 text-white/60">
+            <div className="w-8 h-px bg-gradient-to-r from-transparent to-white/60"></div>
+            <span className="text-sm">❁ ❁ ❁</span>
+            <div className="w-8 h-px bg-gradient-to-l from-transparent to-white/60"></div>
+          </div>
+        </div>
+
         {/* Floating Hearts Animation */}
         {/* <div className="fixed bottom-4 right-4 pointer-events-none">
           <div className="flex space-x-2">

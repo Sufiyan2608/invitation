@@ -1,4 +1,6 @@
 
+import Image from 'next/image'
+
 interface NavbarProps {
   language: 'EN' | 'UR'
   onLanguageToggle: () => void
@@ -11,9 +13,11 @@ const Navbar = ({ language, onLanguageToggle }: NavbarProps) => {
         <div className="flex justify-between items-center h-16">
           {/* Logo - Bismillah */}
           <div className="flex items-center">
-            <img 
+            <Image 
               src="/bismillah.png" 
               alt="Bismillah" 
+              width={80}
+              height={80}
               className="h-20 w-auto object-contain"
             />
           </div>
