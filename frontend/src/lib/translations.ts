@@ -2,7 +2,7 @@ export const translations = {
   EN: {
     title: "Join Us in a Beautiful Beginning",
     greeting: "Assalam Alaikum,",
-    invitationText: "You are cordially invited to our Walima ceremony. Your presence will make our special day even more blessed.",
+    invitationText: "You and your family are cordially invited to our Walima ceremony. Your presence will make our special day even more blessed.",
     blessing: "May Allah bless this union and grant us happiness in this life and the hereafter. Ameen.",
     dear: "Dear",
     eventDetails: "Event Details",
@@ -67,7 +67,7 @@ export const translations = {
   UR: {
     title: "آیئے، ہمارے ولیمہ کی نورانی تقریب کا حصہ بنیے",
     greeting: "السلام علیکم ورحمة الله وبرکاته،",
-    invitationText: "ہم آپ کو اپنے  ولیمہ کی پُرنور تقریب میں دل کی گہرائیوں سے مدعو کرتے ہیں۔ آپ کی شرکت ہمارے اس خاص دن کو مزید مبارک، یادگار اور مسرّت بھرا بنا دے گی۔",
+    invitationText: "ہم آپ کو اور اہل خانہ کو  ولیمہ کی پُرنور تقریب میں دل کی گہرائیوں سے مدعو کرتے ہیں۔ آپ کی شرکت ہمارے اس خاص دن کو مزید مبارک، یادگار اور مسرّت بھرا بنا دے گی۔",
     blessing: "اللہ تعالیٰ ہمارے اس رشتے کو اپنے فضل سے برکت عطا فرمائے، ہمیں دنیا و آخرت کی بھلائیاں نصیب کرے، اور ہماری زندگیوں کو خوشیوں سے بھر دے۔ آمین یا رب العالمین۔",
     dear: "محترم و مکرم",
     eventDetails: "تقریب کی تفصیلات",
