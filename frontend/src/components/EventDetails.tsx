@@ -46,10 +46,11 @@ export default function EventDetails({ className = '', language }: EventDetailsP
 
       {/* Tab Navigation */}
       <div className="flex justify-center mb-8">
-        <div className="bg-white/10 backdrop-blur-sm rounded-full p-1 border border-white/20">
+        {/* Ensures tabs stay on one line and can scroll horizontally on very small screens */}
+        <div className="bg-white/10 backdrop-blur-sm rounded-full p-1 border border-white/20 flex flex-nowrap overflow-x-auto whitespace-nowrap max-w-full">
           <button
             onClick={() => setActiveTab('walima')}
-            className={`px-6 py-3 rounded-full transition-all duration-500 ease-in-out ${
+            className={`px-6 py-3 rounded-full transition-all duration-500 ease-in-out w-1/2 sm:w-auto ${
               activeTab === 'walima'
                 ? 'bg-white/20 text-white shadow-lg scale-105'
                 : 'text-white/80 hover:text-white'
@@ -59,7 +60,7 @@ export default function EventDetails({ className = '', language }: EventDetailsP
           </button>
           <button
             onClick={() => setActiveTab('venue')}
-            className={`px-6 py-3 rounded-full transition-all duration-500 ease-in-out ${
+            className={`px-6 py-3 rounded-full transition-all duration-500 ease-in-out w-1/2 sm:w-auto ${
               activeTab === 'venue'
                 ? 'bg-white/20 text-white shadow-lg scale-105'
                 : 'text-white/80 hover:text-white'
@@ -69,7 +70,7 @@ export default function EventDetails({ className = '', language }: EventDetailsP
           </button>
           <button
             onClick={() => setActiveTab('prayers')}
-            className={`px-6 py-3 rounded-full transition-all duration-500 ease-in-out ${
+            className={`px-6 py-3 rounded-full transition-all duration-500 ease-in-out hidden sm:inline-flex ${
               activeTab === 'prayers'
                 ? 'bg-white/20 text-white shadow-lg scale-105'
                 : 'text-white/80 hover:text-white'

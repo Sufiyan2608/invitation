@@ -21,6 +21,7 @@ interface Guest {
 export default function GuestInvitationPage() {
   const [guest, setGuest] = useState<Guest | null>(null)
   const [loading, setLoading] = useState(true)
+  // Ensure splash shows for at least 3 seconds
   const [notFound, setNotFound] = useState(false)
   const [language, setLanguage] = useState<'EN' | 'UR'>('EN')
   const router = useRouter()
@@ -29,24 +30,36 @@ export default function GuestInvitationPage() {
 
 
   useEffect(() => {
+    const MIN_DELAY = 3000; // 3 seconds
+
     const fetchGuest = async () => {
       try {
-        const res = await axios.get('/api/guest')
-        const guests: Guest[] = res.data.guests
-        const found = guests.find(g => g.id === id)
-        if (found) {
-          setGuest(found)
+        const res = await axios.get(`/api/guest/${id}`)
+        const guestData: Guest = res.data.guest
+        if (guestData) {
+          setGuest(guestData)
         } else {
           setNotFound(true)
         }
       } catch (err) {
         console.error('Error fetching guest:', err)
         setNotFound(true)
-      } finally {
-        setLoading(false)
       }
     }
-    fetchGuest()
+
+    let cancelled = false
+
+    ;(async () => {
+      await Promise.all([
+        fetchGuest(),
+        new Promise((resolve) => setTimeout(resolve, MIN_DELAY))
+      ])
+      if (!cancelled) setLoading(false)
+    })()
+
+    return () => {
+      cancelled = true
+    }
   }, [id])
 
   useEffect(() => {
@@ -56,7 +69,13 @@ export default function GuestInvitationPage() {
   }, [notFound, router])
 
   if (loading) {
-    return <div className="min-h-screen flex items-center justify-center">Loading...</div>
+    return (
+      <div className="min-h-screen flex flex-col items-center justify-center bg-gradient-to-br from-teal-500 to-pink-500 text-white text-center space-y-6 p-6">
+        <h1 className="text-3xl md:text-4xl font-bold animate-pulse"  style={{ fontFamily: 'cursive' }}>Assalamu Alaikum!</h1>
+        <p className="text-lg md:text-xl max-w-md">We are preparing your personalised wedding invitation. Please hold on for a moment…</p>
+        <div className="h-12 w-12 border-4 border-white border-dashed rounded-full animate-spin"></div>
+      </div>
+    )
   }
   if (!guest) {
     return null
