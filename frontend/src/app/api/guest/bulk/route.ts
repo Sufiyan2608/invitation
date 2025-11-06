@@ -38,6 +38,13 @@ export async function POST(request: NextRequest) {
 
       // Pick contact and ensure +91 prefix
       let mobile_no = (item.contact ?? "").toString().replace(/\s+/g, "");
+
+      // Skip entries with incomplete phone numbers (just +91 without actual number)
+      if (mobile_no === "+91" || mobile_no.length < 13) {
+        console.log(`Skipping incomplete phone number for ${name}: ${mobile_no}`);
+        continue;
+      }
+
       if (!mobile_no.startsWith("+91")) {
         mobile_no = "+91" + mobile_no.replace(/^\+?91/, "");
       }
